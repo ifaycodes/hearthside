@@ -66,7 +66,7 @@ The same seed and the same actions always give the same result.
 
 ## Getting started
 
-Requires Node 20 or newer.
+Requires Node 22.22 or newer (jsdom 31, used by the render tests, does not load on Node 20). CI uses Node 24.
 
 ```bash
 npm install
