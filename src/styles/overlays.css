@@ -1,0 +1,431 @@
+/* Overlays above the stage: Scroll, Keeper_Box, timer, endings.
+   Text always sits on a solid or paper surface, so Fog never reaches it.
+   Contrast: night-2 on lantern 10.36, slate on lantern 8.59, bone on slate-2 9.73. */
+.overlays {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.overlays > * {
+  pointer-events: auto;
+}
+
+/* Keeper_Box: top centre. The scroll image stands on its own (no box or rim);
+   see the "Scroll paper" section at the end of this file. */
+.keeper-box {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  color: var(--night-2);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.keeper-line {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+/* Intro and riddle Scrolls reuse .scroll-paper (see the end of this file). The
+   riddle Scroll is wider than the Keeper_Box so text, input, Submit and timer fit
+   between the rolls. It grows downward if the content needs more room. */
+.riddle-view.scroll-paper,
+.intro-scroll.scroll-paper {
+  --scroll-w: min(96vw, 880px);
+  position: relative;
+  z-index: 35;
+  margin: 0 auto;
+  gap: 6px;
+  color: var(--night-2);
+  font-size: var(--fs-body);
+}
+.intro-scroll.scroll-paper {
+  --scroll-w: min(92vw, 620px);
+}
+.riddle-view[hidden],
+.intro-scroll[hidden] {
+  display: none;
+}
+.intro-text p {
+  margin: 0 0 4px;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+/* Dark red on the paper: #8b1a1a on lantern is 5.3:1. */
+.intro-true {
+  color: #8b1a1a;
+  font-weight: 700;
+}
+.intro-continue {
+  background: var(--night-2);
+  color: var(--bone);
+  border-color: var(--stone);
+}
+.riddle-sign {
+  margin: 0;
+}
+.riddle-text {
+  margin: 0;
+  font-size: var(--fs-riddle);
+  line-height: 1.5;
+  color: var(--slate);
+}
+.hint-row {
+  margin: 0;
+  font-size: var(--fs-hint);
+  line-height: 1.5;
+  color: var(--slate);
+}
+/* Hint etch-in: reveal left to right over 1600 ms after a 600 ms delay. */
+.hint-etch {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.6;
+}
+.hint-etch.etching {
+  animation: hint-etch 1600ms steps(24, end) 600ms forwards;
+}
+.hint-etch.etched {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+@keyframes hint-etch {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.6;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+.riddle-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  width: 100%;
+}
+.riddle-form label {
+  flex: 0 0 100%;
+  font-size: var(--fs-body);
+}
+.riddle-form input[type='text'] {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--night-2);
+  color: var(--bone);
+  border-color: var(--slate);
+}
+.riddle-form button {
+  background: var(--night-2);
+  color: var(--bone);
+  border-color: var(--slate);
+}
+.riddle-error {
+  flex: 0 0 100%;
+  min-height: 0;
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--night-2);
+}
+/* Answer_Timer pill: solid dark background, bone text. */
+.answer-timer {
+  align-self: center;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--night-2);
+  color: var(--bone);
+  font-size: var(--fs-timer);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Start button: centre of the screen, shown once. Slow bounce (2.4 s cycle, 8 px
+   travel) that is the same under every setting. bone on night-2 9.7:1. */
+.start-riddle-holder {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.start-riddle {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: min(86vw, 380px);
+  min-width: 44px;
+  min-height: 80px;
+  max-height: 110px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-family: var(--font);
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--bone);
+  background: var(--night-2);
+  border: 3px solid var(--lantern);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--night);
+  cursor: pointer;
+  animation: start-riddle-bounce 2400ms ease-in-out infinite;
+}
+.start-riddle:hover {
+  background: var(--slate-2);
+}
+@keyframes start-riddle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Sound_Toggle: persistent, top-left. */
+.sound-toggle {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+}
+
+/* Endings */
+.ending-view {
+  position: relative;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(92vw, 40rem);
+  margin: 0 auto;
+  padding: 20px;
+  border: 2px solid var(--stone-dark);
+  border-radius: 6px;
+  background: var(--night-2);
+  color: var(--bone);
+  text-align: center;
+}
+.ending-line {
+  margin: 0;
+  padding: 4px 16px;
+  font-size: 24px;
+}
+.ending-sound {
+  font-style: italic;
+}
+/* Swap ending: glitchy text in the Player's voice. Teal and amber split, no red.
+   The stepped jitter runs every 1200 ms; reduced motion stops it. */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--bone);
+  text-shadow: 2px 0 var(--portal), -2px 0 var(--lantern);
+  animation: glitch-jitter 1200ms steps(1, end) infinite;
+}
+@keyframes glitch-jitter {
+  0%,
+  100% {
+    transform: translateX(0);
+    letter-spacing: 0;
+  }
+  50% {
+    transform: translateX(2px);
+    letter-spacing: 0.02em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text {
+    animation: none;
+  }
+  .hint-etch.etching {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}
+@media (max-width: 767px) {
+  .keeper-box {
+    top: 56px;
+  }
+}
+
+/* ===== Scroll paper (Keeper_Box, Pick a number, help question) =====
+   .scroll-paper is shared: a later task can reuse it for the riddle scroll.
+   The image is 1920x1080. The paper between the rolls spans about x 21% to 79%
+   and y 22% to 84% once torn edges are excluded. Percent padding refers to the
+   containing block, so padding is computed from --scroll-w. The scroll image
+   has transparent corners, so no background colour or rim sits behind it.
+   Contrast: night-2 on lantern 10.36. */
+.scroll-paper {
+  --scroll-w: min(80vw, 460px);
+  box-sizing: border-box;
+  width: var(--scroll-w);
+  aspect-ratio: 16 / 9;
+  padding: calc(var(--scroll-w) * 0.13) calc(var(--scroll-w) * 0.2) calc(var(--scroll-w) * 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background: url('/open_scroll.webp') center / 100% 100% no-repeat;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+/* Fallback box, shown only when open_scroll.webp fails to load. */
+.scroll-paper.scroll-fallback {
+  background: var(--lantern);
+  border: 2px solid #394443;
+  border-radius: 4px;
+}
+.keeper-box {
+  --scroll-w: min(80vw, 460px);
+  box-sizing: border-box;
+  width: var(--scroll-w);
+  aspect-ratio: 16 / 9;
+  padding: calc(var(--scroll-w) * 0.13) calc(var(--scroll-w) * 0.2) calc(var(--scroll-w) * 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  background: url('/open_scroll.webp') center / 100% 100% no-repeat;
+  border: 0;
+}
+.keeper-box[hidden] {
+  display: none;
+}
+.keeper-box.scroll-fallback {
+  background: var(--lantern);
+  border: 2px solid #394443;
+  border-radius: 4px;
+}
+/* Question screens: the scroll sits in the middle of the screen. */
+.keeper-box--centered {
+  --scroll-w: min(92vw, 720px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.keeper-body:empty {
+  display: none;
+}
+.keeper-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.keeper-controls[hidden] {
+  display: none;
+}
+.keeper-controls .stake-form {
+  justify-content: center;
+  gap: 10px;
+}
+.keeper-controls .choices {
+  justify-content: center;
+  margin-top: 4px;
+  gap: 10px;
+}
+.keeper-controls .inline-message {
+  margin: 0;
+  min-height: 0;
+  font-size: var(--fs-body);
+  color: var(--night-2);
+}
+/* Input and buttons keep the dark fill, light border and teal focus ring. */
+.keeper-controls input[type='text'] {
+  background: var(--night-2);
+  color: var(--bone);
+  border-color: var(--stone);
+}
+.keeper-controls button {
+  background: var(--night-2);
+  color: var(--bone);
+  border-color: var(--stone);
+}
+.keeper-controls button:hover:not(:disabled) {
+  background: var(--slate-2);
+}
+@media (max-width: 767px) {
+  .keeper-box {
+    --scroll-w: min(92vw, 460px);
+  }
+  .keeper-box--centered {
+    --scroll-w: min(98vw, 520px);
+  }
+  .keeper-controls button {
+    padding: 6px 10px;
+  }
+}
+.keeper-box:not(.keeper-box--centered) {
+  aspect-ratio: auto;
+  width: min(90vw, 560px);
+  padding: 6px 12px;
+  font-size: 35px;
+  text-align: center;
+  background: none;
+  border: 0;
+  color: var(--bone);
+  /* Dark halo keeps the light text readable over any part of the backdrop and fog. */
+  text-shadow:
+    0 0 4px var(--night),
+    0 0 8px var(--night),
+    0 1px 2px var(--night);
+}
+.keeper-box.scroll-fallback:not(.keeper-box--centered) {
+  background: none;
+  border: 0;
+}
+.ending-speaker {
+  font-size: var(--fs-body);
+  color: var(--stone);
+  margin-right: 4px;
+}
+
+.video-line {
+  position: fixed;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  z-index: 23;
+  margin: 0;
+  max-width: 90vw;
+  text-align: center;
+  font-size: var(--fs-hint);
+  color: var(--bone);
+  text-shadow: 0 0 4px var(--night), 0 0 8px var(--night), 0 1px 2px var(--night);
+  pointer-events: none;
+}
+
+/* One line after each answer, floating over the path, below the riddle Scroll. */
+.answer-message {
+  position: fixed;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  z-index: 38;
+  margin: 0;
+  max-width: 90vw;
+  text-align: center;
+  font-size: var(--fs-hint);
+  color: var(--bone);
+  text-shadow: 0 0 4px var(--night), 0 0 8px var(--night), 0 1px 2px var(--night);
+  pointer-events: none;
+}
+.answer-message[hidden] {
+  display: none;
+}

@@ -1,0 +1,191 @@
+/* Base styles: dark forest palette, Unfinished Scream web fonts with a Georgia fallback. */
+@font-face {
+  font-family: 'Unfinished Scream';
+  src: url('/fonts/UnfinishedScreamRegular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Unfinished Scream Alternative';
+  src: url('/fonts/UnfinishedScreamAlternative.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --night: #090f12;
+  --night-2: #10181a;
+  --deep: #162123;
+  --slate: #1f292a;
+  --slate-2: #273739;
+  --stone-dark: #394443;
+  --mist: #485a5a;
+  --sky: #3c535e;
+  --moss: #344036;
+  --stone: #a5a391;
+  --portal: #99bfb1;
+  --lantern: #dac290;
+  --cloak: #765132;
+  --bone: #e9e4cf;
+  --focus: #99bfb1;
+  --focus-halo: #090f12;
+  --target: 44px;
+  --font-fallback: Georgia, 'Times New Roman', serif;
+  /* Regular: all UI text. */
+  --font: 'Unfinished Scream', var(--font-fallback);
+  /* Alternative: the first-page title only. */
+  --font-title: 'Unfinished Scream Alternative', var(--font-fallback);
+  /* Opening chat keeps Georgia, bold (task 15.4 applies it). */
+  --font-chat: var(--font-fallback);
+  --ls-ui: 0.15em;
+  --fs-riddle: 25px;
+  --fs-hint: 18px;
+  --fs-body: 25px;
+  --fs-timer: 22px;
+  --blur-limit: 1.5px;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  letter-spacing: var(--ls-ui);
+}
+#app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font);
+  color: var(--bone);
+  margin: 0 0 0.5em;
+}
+.game-title {
+  font-family: var(--font-title);
+  text-align: center;
+  font-size: 28px;
+}
+/* Panel: solid dark surface, light text (bone on slate-2 is 9.73:1). */
+.panel {
+  background: var(--slate-2);
+  color: var(--bone);
+  border: 2px solid var(--stone-dark);
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+/* Buttons and controls: at least 44 by 44 CSS px. */
+button,
+[role='button'],
+input[type='checkbox'],
+input[type='radio'],
+select,
+a.button {
+  min-width: var(--target);
+  min-height: var(--target);
+}
+input[type='text'],
+input[type='search'],
+input:not([type]) {
+  min-height: var(--target);
+}
+button,
+a.button {
+  font: inherit;
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-ui);
+  color: var(--bone);
+  background: var(--slate);
+  border: 2px solid var(--stone);
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--slate-2);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled {
+  background: var(--night-2);
+  color: var(--stone);
+  border-color: var(--stone-dark);
+  cursor: not-allowed;
+}
+button.secondary {
+  background: var(--night-2);
+}
+input[type='text'] {
+  font: inherit;
+  font-size: var(--fs-body);
+  padding: 6px 12px;
+  border: 2px solid var(--stone-dark);
+  border-radius: 6px;
+  background: var(--night-2);
+  color: var(--bone);
+}
+/* Visible focus indicator on every focusable control. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--focus-halo);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.unsupported {
+  max-width: 36rem;
+  margin: 3rem auto;
+  padding: 24px;
+  background: var(--slate-2);
+  border: 2px solid var(--stone);
+  border-radius: 6px;
+  text-align: center;
+}
+.unsupported-detail {
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .game-title {
+    font-size: 24px;
+  }
+}
+/* The hidden attribute always wins over component display rules. */
+[hidden] {
+  display: none !important;
+}
+
+/* Opening chat text: Georgia stack at bold weight, no extra tracking. */
+.font-chat {
+  font-family: var(--font-chat);
+  font-weight: 700;
+  letter-spacing: normal;
+}

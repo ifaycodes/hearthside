@@ -1,0 +1,120 @@
+/* Screens and the 16:9 stage. */
+.first-screen {
+  max-width: 40rem;
+  margin: 24px auto;
+  text-align: center;
+}
+.scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 16px 0;
+}
+/* Dialogue view (Opening and ending lines). */
+.dialogue-view {
+  width: min(92vw, 44rem);
+  margin: 16px auto;
+}
+.dialogue-stage {
+  display: flex;
+  align-items: flex-end;
+  min-height: 288px;
+  padding: 24px;
+  border: 2px solid var(--stone-dark);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(218, 194, 144, 0.25), transparent 55%),
+    linear-gradient(180deg, var(--deep), var(--night));
+}
+.dialogue-textbox {
+  width: 100%;
+}
+.dialogue-line {
+  margin: 0;
+  min-height: 3em;
+}
+.dialogue-line[data-speaker='narration'] {
+  font-style: italic;
+}
+
+/* Stage: width min(100vw, 100vh * 16 / 9), always 16:9. Layers use stage percentages. */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--deep) 100%);
+  transition: filter 250ms ease;
+}
+.stage.stage-blur {
+  filter: blur(min(var(--stage-blur, 1.5px), var(--blur-limit)));
+}
+/* Full-screen still (Basement_Image, Closed_Gate_Image). */
+.screen-image {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(min(var(--stage-blur, 1.5px), var(--blur-limit)));
+}
+.screen-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(218, 194, 144, 0.25), transparent 40%),
+    linear-gradient(180deg, var(--deep), var(--night));
+}
+/* Content column for screens that sit above the stage. */
+.game-main {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(92vw, 40rem);
+  margin: 0 auto;
+  padding-top: 112px;
+}
+.game-main > * {
+  width: 100%;
+}
+.stake-host:empty {
+  display: none;
+}
+.stake-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.stake-input {
+  width: 5em;
+}
+.inline-message {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 767px) {
+  .dialogue-stage {
+    min-height: 192px;
+    padding: 12px;
+  }
+  .game-main {
+    padding-top: 96px;
+  }
+}
+.ending-basement .screen-image,
+.ending-basement.screen-fallback {
+  z-index: 19;
+}

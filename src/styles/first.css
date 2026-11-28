@@ -1,0 +1,68 @@
+/* First screen. */
+.first-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(92vw, 40rem);
+  padding: 48px 16px 32px;
+  text-align: center;
+}
+.first-screen .game-title {
+  margin: 0;
+  padding: 0 16px;
+  font-size: 80px;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0.3em;
+}
+.first-screen > p {
+  margin: 0;
+  max-width: 30rem;
+}
+
+/* Chunky, rounded button in the game palette (bone on slate-2 is 9.7:1). */
+.chunky-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(80vw, 16rem);
+  min-height: 64px;
+  padding: 12px 36px;
+  font-size: 28px;
+  text-align: center;
+  color: var(--bone);
+  background: var(--slate-2);
+  border: 3px solid var(--lantern);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 var(--night);
+}
+.chunky-button:hover:not(:disabled) {
+  background: var(--stone-dark);
+}
+.chunky-button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--night);
+}
+
+/* Secondary controls: smaller than the main button, still 44 px tall. */
+.sound-toggle {
+  min-height: var(--target);
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.first-sound {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+@media (max-width: 767px) {
+  .first-screen .game-title {
+    font-size: 36px;
+  }
+}

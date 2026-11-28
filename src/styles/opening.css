@@ -1,0 +1,90 @@
+/* Opening chat. Chat text uses the Georgia stack, bold (.font-chat). */
+/* Keep the modal size: the stage is a fixed-height chat area, older lines scroll up. */
+.dialogue-stage.chat-stage {
+  align-items: stretch;
+  height: 288px;
+  padding: 16px;
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  overflow-y: auto;
+  scroll-behavior: auto;
+}
+/* margin-top:auto keeps short chats at the bottom and long ones scrolling. */
+.chat-log > .chat-row:first-child {
+  margin-top: auto;
+}
+.chat-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+.chat-sibling {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.chat-player {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.chat-label {
+  margin: 0 6px 2px;
+  font-size: 13px;
+  color: var(--bone); /* bone on the dark modal, above 4.5:1 */
+}
+.chat-bubble {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+/* Sibling: bone on slate-2 (9.73:1). Player: slate on lantern. */
+.chat-sibling .chat-bubble {
+  background: var(--slate-2);
+  color: var(--bone);
+  border: 1px solid var(--stone-dark);
+  border-bottom-left-radius: 4px;
+}
+.chat-player .chat-bubble {
+  background: var(--lantern);
+  color: var(--slate);
+  border-bottom-right-radius: 4px;
+}
+.chat-narration-row {
+  align-self: center;
+  align-items: center;
+  max-width: 90%;
+  text-align: center;
+}
+.chat-narration {
+  margin: 0;
+  color: var(--bone);
+  font-style: italic;
+}
+/* Skip: small control at the top right of the screen, at least 44 by 44 px. */
+.chat-skip {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 40;
+  min-width: 44px;
+  min-height: 44px;
+}
+/* Intro: backdrop alone, then one opacity fade. No flicker, no flashing. */
+.dialogue-view.chat-intro {
+  opacity: 0;
+  visibility: hidden;
+}
+.dialogue-view.chat-intro.chat-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--chat-fade, 800ms) linear;
+}
+@media (max-width: 767px) {
+  .dialogue-stage.chat-stage {
+    height: 192px;
+    padding: 10px;
+  }
+}
