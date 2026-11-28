@@ -1,0 +1,13 @@
+{
+  "name": "Run tests on save",
+  "version": "1",
+  "description": "Runs the full test suite when a file under src/ or tests/ is saved.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*", "tests/**/*"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm test"
+  }
+}
