@@ -2,10 +2,6 @@
 
 Walk the path. Answer the lands. A guide offers help the whole way. But be careful who you listen, as not all intentions are pure.
 
-Built for the Kiroween Hackathon 2026 with Kiro (spec, steering files and a hook). See [KIRO_NOTES.md](KIRO_NOTES.md).
-
-The game is a static front-end site. It has no backend, no cookies and no storage.
-
 ## How to play
 
 1. Read the short opening between you and your sibling. Single players can play. The sibling is called away.
